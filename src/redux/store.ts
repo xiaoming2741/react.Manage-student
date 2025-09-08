@@ -1,37 +1,29 @@
-import { configureStore } from "@reduxjs/toolkit";
-import { persistStore, persistReducer, PersistConfig } from "redux-persist";
-import storage from "redux-persist/lib/storage";
-import studentReducer from './studentSlice';
+import { configureStore, combineReducers } from "@reduxjs/toolkit";
+import { persistStore, persistReducer } from "redux-persist";
+import storage from "redux-persist/lib/storage"; // localStorage
+import { studentApi } from "./studentApi";
 
-// Define root state type for persist config
-interface RootState {
-  students: ReturnType<typeof studentReducer>;
-}
-
-const persistConfig: PersistConfig<RootState["students"]> = {
-  key: "root",
-  storage,
-};
-
-const persistedReducer = persistReducer(persistConfig, studentReducer);
-
-// Create store
-export const store = configureStore({
-  reducer: {
-    students: persistedReducer,
-  },
-  middleware: (getDefaultMiddleware) =>
-    getDefaultMiddleware({
-      serializableCheck: {
-        ignoredActions: ["persist/PERSIST"],
-        ignoredPaths: ["students.register"],
-      },
-    }),
+const rootReducer = combineReducers({
+  [studentApi.reducerPath]: studentApi.reducer,
 });
 
-// Persistor
+const persistConfig = {
+  key: "root",
+  storage,
+  whitelist: [studentApi.reducerPath], // persist RTK Query cache
+};
+
+const persistedReducer = persistReducer(persistConfig, rootReducer);
+
+export const store = configureStore({
+  reducer: persistedReducer,
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware({
+      serializableCheck: false,
+    }).concat(studentApi.middleware),
+});
+
 export const persistor = persistStore(store);
 
-// Types for useSelector & useDispatch
-export type AppDispatch = typeof store.dispatch;
 export type RootState = ReturnType<typeof store.getState>;
+export type AppDispatch = typeof store.dispatch;

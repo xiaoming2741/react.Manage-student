@@ -1,4 +1,5 @@
-import React, { useState, FormEvent } from 'react';
+import { useState } from 'react';
+import type { FormEvent } from 'react';
 import { TextField, InputLabel, Button, Typography } from '@mui/material';
 import { Link, useNavigate } from 'react-router-dom';
 import axios from 'axios';
@@ -49,6 +50,13 @@ function SignUp() {
 
     setLoading(true);
 
+    function generateFakeToken() {
+        const header = btoa(JSON.stringify({ alg: "HS256", typ: "JWT" }));
+        const payload = btoa(JSON.stringify({ email, iat: Date.now() }));
+        const signature = Math.random().toString(36).substring(2) + Math.random().toString(36).substring(2);
+        return `${header}.${payload}.${signature}`;
+    }
+
     try {
         
       const response = await axios.post('https://jsonplaceholder.typicode.com/posts',
@@ -56,8 +64,7 @@ function SignUp() {
       );
 
       if (response.status === 201) {
-        // Fake token for demonstration (replace with real backend token)
-        const token = 'sampleToken123';
+        const token = generateFakeToken();
         localStorage.setItem('authToken', token);
 
         navigate('/dashboard');

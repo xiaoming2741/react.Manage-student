@@ -241,14 +241,15 @@
 }
 
 table {
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0 10px;
   width: 100%;
 }
 
 th, td {
-  padding: 20px 0; /* Uniform padding for both header and cells */
-  text-align: left; /* Align text to the left */
-  vertical-align: middle; /* Vertically align content in the middle */
+  padding: 12px 0;
+  text-align: left;
+  vertical-align: middle;
 }
 
 th {
@@ -260,6 +261,7 @@ th {
 
 tr {
   background-color: #fff;
+  overflow: hidden; 
 }
 
 td {
@@ -270,3 +272,12 @@ td {
   cursor: pointer;
 }
 
+.list-table tbody tr td:first-child {
+  border-top-left-radius: 8px;
+  border-bottom-left-radius: 8px;
+}
+
+.list-table tbody tr td:last-child {
+  border-top-right-radius: 8px;
+  border-bottom-right-radius: 8px;
+}
