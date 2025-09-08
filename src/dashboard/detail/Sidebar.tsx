@@ -1,6 +1,10 @@
 import { Avatar, Button, Typography } from '@mui/material';
 import { useNavigate  } from 'react-router-dom';
 
+import profile from '../../../public/image/profile.jpg';
+import university from '../../../public/image/university.svg';
+import logout from '../../../public/image/logout.svg';
+
 function Sidebar() {
     const navigate = useNavigate();
 
@@ -17,7 +21,7 @@ function Sidebar() {
             </div>
             <div className='sidebar-profile'>
                 <Avatar 
-                    src="image/profile.jpg" 
+                    src={profile}
                     alt="Profile"
                     sx={{
                         width: 100,   // Set the width of the circle
@@ -33,7 +37,7 @@ function Sidebar() {
                 <Button variant="contained" className='sign-in-button' sx={{color: 'black', textAlign:'center', gap:"10px"}}>
                     <div>
                         <Avatar 
-                            src="image/university.svg" 
+                            src={university}
                             alt="university"
                             sx={{
                                 width: '20px',
@@ -46,7 +50,7 @@ function Sidebar() {
                 </Button>
                 <Button onClick={removeToken} className='sidebar-logout'>
                     <Typography variant="body2" sx={{ textTransform: 'lowercase', color: 'black' }}>Logout</Typography>
-                    <img src="image/logout.svg" alt="logout" />
+                    <img src={logout} alt="logout" />
                 </Button>
             </div>
         </div>

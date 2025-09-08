@@ -3,6 +3,7 @@ import { Button, Avatar } from "@mui/material";
 import AddStudent from "../AddStudent";
 import DeleteStudent from "../DeleteStudent";
 import { useGetStudentsQuery } from "../../redux/studentApi";
+import { useNavigate } from "react-router-dom";
 interface Student {
   id: number;
   name: string;
@@ -16,6 +17,8 @@ function List() {
 
   const { data: students = [], isLoading } = useGetStudentsQuery();
 
+  const navigate = useNavigate();
+
   const handleOpen = () => setOpen(true);
   const handleClose = () => setOpen(false);
 
@@ -26,6 +29,10 @@ function List() {
   const handleDeleteClose = () => {
     setSelectedStudent(null);
     setDeleteOpen(false);
+  };
+
+  const handleRowClick = (studentId: number) => {
+    navigate(`/students/${studentId}`);
   };
 
   return (
@@ -60,7 +67,7 @@ function List() {
             </thead>
             <tbody>
               {students.map((student) => (
-                <tr key={student.id}>
+                <tr key={student.id} onClick={() => handleRowClick(student.id)} style={{ cursor: "pointer" }}>
                   <td>
                     <Avatar
                       src="image/profile.jpg"
@@ -80,11 +87,23 @@ function List() {
                   <td>1234567305477760</td>
                   <td>08-Dec, 2021</td>
                   <td className="crud">
-                    <img src="image/edit.svg" alt="edit" />
+                    <Button
+                        onClick={(e) => {
+                            e.stopPropagation();
+                            // handleDeleteOpen(student);
+                        }}
+                    >
+                        <img src="image/edit.svg" alt="edit" />
+                    </Button>
                   </td>
                   <td className="crud">
-                    <Button onClick={() => handleDeleteOpen(student)}>
-                      <img src="image/delete.svg" alt="delete" />
+                    <Button
+                        onClick={(e) => {
+                            e.stopPropagation();
+                            handleDeleteOpen(student);
+                        }}
+                    >
+                        <img src="image/delete.svg" alt="delete" />
                     </Button>
                   </td>
                 </tr>
