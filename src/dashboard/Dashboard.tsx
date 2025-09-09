@@ -1,5 +1,4 @@
 import { useState } from "react";
-import Header from "./detail/Header";
 import Sidebar from "./detail/Sidebar";
 import List from "./detail/List";
 import { IconButton, Drawer, useMediaQuery } from "@mui/material";
@@ -7,7 +6,7 @@ import MenuIcon from '@mui/icons-material/Menu';
 
 function Dashboard() {
     const [drawerOpen, setDrawerOpen] = useState(false);
-    const isMobile = useMediaQuery("(max-width:768px)"); // detect mobile
+    const isMobile = useMediaQuery("(max-width:768px)");
 
     return (
         <div className="dashboard-content" style={{ display: "flex" }}>
@@ -36,7 +35,6 @@ function Dashboard() {
 
             {/* Main content */}
             <div style={{ width: "100%" }}>
-                <Header />
                 <List />
             </div>
         </div>

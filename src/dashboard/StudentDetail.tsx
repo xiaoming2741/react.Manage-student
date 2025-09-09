@@ -1,4 +1,4 @@
-import { useState } from "react";
+import React, { useState } from "react";
 import { useParams } from "react-router-dom";
 import { useGetStudentsQuery } from "../redux/studentApi";
 import { Typography } from "@mui/material";
@@ -15,6 +15,9 @@ import { IconButton, Drawer, useMediaQuery } from "@mui/material";
 import MenuIcon from '@mui/icons-material/Menu';
 
 function StudentDetail() {
+    const [drawerOpen, setDrawerOpen] = useState(false);
+    const isMobile = useMediaQuery("(max-width:768px)");
+
     const { id } = useParams<{ id: string }>();
     const { data: students = [] } = useGetStudentsQuery();
 
@@ -23,9 +26,6 @@ function StudentDetail() {
     if (!student) {
         return <Typography variant="h6">Student not found</Typography>;
     }
-
-    const [drawerOpen, setDrawerOpen] = useState(false);
-    const isMobile = useMediaQuery("(max-width:768px)");
 
     return (
         <div className='dashboard-content'>
